@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import logging
 import time
+from pathlib import Path
 
 import pandas as pd
 
@@ -27,7 +28,7 @@ from despacho.web import generar_web
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("accion", nargs="?", default="todo", choices=["todo", "validar"])
-    ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--config", default=str(Path(__file__).resolve().parent / "config.yaml"))
     ap.add_argument("--sin-barrido", action="store_true", help="omite el barrido de capacidades")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
@@ -89,3 +90,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
