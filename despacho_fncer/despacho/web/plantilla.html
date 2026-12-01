@@ -545,7 +545,7 @@ let D = null;
 try { D = JSON.parse($("#datos").textContent); } catch (e) { D = null; }
 if (D) iniciar(D);
 else fetch("datos.json").then((r) => r.json()).then(iniciar).catch(() => {
-  $(".steps").insertAdjacentHTML("afterbegin", '<p class="note">No se encontraron los datos. Corre <code>python run.py</code> para generar la página.</p>');
+  $(".steps").insertAdjacentHTML("afterbegin", '<p class="note">Esta es la plantilla sin datos. Abre <code>despacho_fncer/resultados/web/index.html</code> (se genera con <code>python run.py</code>, o con <code>python -m despacho.web</code> si ya existe <code>datos.json</code>).</p>');
 });
 
 function iniciar(D) {
